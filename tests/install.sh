@@ -29,6 +29,7 @@ mkdir -p -- "$TEST_HOME/.config/yazi"
 printf 'existing yazi config\n' >"$TEST_HOME/.config/yazi/yazi.toml"
 printf 'model = "existing-model"\n' >"$TEST_HOME/.codex/config.toml"
 ln -s ../dotfiles/ghostty/.config/ghostty "$TEST_HOME/.config/ghostty"
+ln -s ../dotfiles/tmux/.config/tmux "$TEST_HOME/.config/tmux"
 
 legacy_links=(
   'bat/config'
@@ -82,6 +83,8 @@ grep -Fq 'existing-model' "$TEST_HOME/.codex/config.toml" || fail 'Codex config 
 [[ -L "$TEST_HOME/.config/lazygit" ]] || fail 'Lazygit config was not linked'
 [[ "$(readlink -- "$TEST_HOME/.config/ghostty")" == "$ROOT/config/ghostty" ]] ||
   fail 'legacy Ghostty config was not migrated'
+[[ "$(readlink -- "$TEST_HOME/.config/tmux")" == "$ROOT/config/tmux" ]] ||
+  fail 'legacy tmux config was not migrated'
 if [[ "$(uname -s)" == Darwin ]]; then
   [[ "$(readlink -- "$TEST_HOME/Library/Application Support/com.mitchellh.ghostty/config")" == "$ROOT/config/ghostty/macos.config" ]] ||
     fail 'macOS Ghostty overrides were not linked'

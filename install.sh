@@ -376,6 +376,10 @@ link_path "$ROOT/config/ov" "$XDG_CONFIG_HOME/ov"
 # Prettier finds this by walking up from each file; repository configs take precedence.
 link_path "$ROOT/config/prettier/prettierrc.json" "$HOME/.prettierrc.json"
 link_path "$ROOT/config/starship.toml" "$XDG_CONFIG_HOME/starship.toml"
+link_path \
+  "$ROOT/config/tmux" \
+  "$XDG_CONFIG_HOME/tmux" \
+  "../dotfiles/tmux/.config/tmux"
 link_path "$ROOT/config/worktrunk" "$XDG_CONFIG_HOME/worktrunk"
 link_path "$ROOT/config/yazi" "$XDG_CONFIG_HOME/yazi"
 link_path "$ROOT/git/ignore" "$XDG_CONFIG_HOME/git/ignore"
