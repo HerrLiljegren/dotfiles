@@ -6,12 +6,12 @@ source "$DOTFILES_ROOT/vendor/zsh/fzf-tab/fzf-tab.plugin.zsh"
 zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':fzf-tab:complete:*:*' fzf-preview \
   'if [[ -d $realpath ]]; then
-     eza -1 --color=always --icons $realpath
+     eza -1 --color=always --icons=always $realpath
    else
      bat --color=always --style=numbers --line-range=:500 $realpath
    fi'
 zstyle ':fzf-tab:complete:cd:*' fzf-preview \
-  'eza -1 --color=always --icons $realpath'
+  'eza -1 --color=always --icons=always $realpath'
 zstyle ':completion:*:*:*:*:processes' command \
   "ps -u $USER -o pid,user,comm -w -w"
 zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-preview \

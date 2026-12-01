@@ -73,7 +73,7 @@ if command -v eza >/dev/null 2>&1; then
   alias l='eza -lh --icons --git --group-directories-first'                # Detailed list.
   alias la='eza -lah --icons --git --group-directories-first'              # Include hidden files.
   alias ll='eza -lah --icons --git --group-directories-first'              # Detailed list with hidden files.
-  alias lt='eza --tree --level=4 --git-ignore --icons'                     # Four-level tree, respecting Git ignores.
+  alias lt='eza --tree --level=4 --git-ignore --icons=auto'                     # Four-level tree, respecting Git ignores.
   alias lta='eza --tree --level=4 --all --icons --group-directories-first' # Tree including hidden files.
 fi
 
