@@ -54,6 +54,12 @@ list with the agreed scope.
   `fetch.pruneTags` and `rebase.updateRefs`, so a fetch can delete backup tags and a rebase can move
   backup branches.
 
+## Links
+
+Link every issue, PR, build, thread and file you name in user-visible text: issue keys to their
+tracker URL, PRs and builds to their web URL, threads by their `link`, files by absolute path. In
+T3, also link each issue you work on or file to its thread with `link_issue`.
+
 ## Branches
 
 When the repository has no branch convention of its own, name new branches
