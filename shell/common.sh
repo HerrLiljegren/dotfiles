@@ -81,6 +81,13 @@ fi
 . "$DOTFILES_SHELL_DIR/git-aliases.sh"
 alias ghelp='git-aliases' # Open the Git alias guide.
 
+glot() {
+  # Show decorated one-line history since the latest reachable tag.
+  local tag
+  tag="$(git describe --tags --abbrev=0)" || return
+  git log --oneline --decorate "$tag..HEAD" "$@"
+}
+
 # General command-line shortcuts.
 alias c='clear'     # Clear the terminal.
 alias h='history'   # Show command history.

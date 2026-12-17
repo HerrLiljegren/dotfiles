@@ -51,8 +51,7 @@ list with the agreed scope.
   them in the background and wait for the completion notice; never loop on `sleep`. Don't poll
   delegates: they report back when done.
 - Keep git backups as `refs/backup/<name>` (`git update-ref`). This git config sets
-  `fetch.pruneTags` and `rebase.updateRefs`, so a fetch can delete backup tags and a rebase can move
-  backup branches.
+  `rebase.updateRefs`, so a rebase can move backup branches.
 
 ## Links
 

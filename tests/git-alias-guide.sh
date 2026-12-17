@@ -43,7 +43,42 @@ XDG_CONFIG_HOME="$ROOT/tests/fixtures/no-personal-config" \
     source "$DOTFILES_SHELL_DIR/common.sh"
     [[ "$(alias gsb)" == "alias gsb='"'"'git status --short --branch'"'"'" ]]
     [[ "$(alias ghelp)" == "alias ghelp='"'"'git-aliases'"'"'" ]]
+    declare -F glot >/dev/null
   ' || fail 'Git aliases are not Bash-compatible'
+
+TEST_ROOT="$(mktemp -d)"
+trap 'rm -rf -- "$TEST_ROOT"' EXIT
+
+git init -q -b main "$TEST_ROOT/repo"
+git -C "$TEST_ROOT/repo" config user.name Tester
+git -C "$TEST_ROOT/repo" config user.email tester@example.com
+git -C "$TEST_ROOT/repo" config commit.gpgsign false
+git -C "$TEST_ROOT/repo" commit -q --allow-empty -m 'first commit'
+
+DOTFILES_SHELL_DIR="$ROOT/shell" \
+XDG_CONFIG_HOME="$ROOT/tests/fixtures/no-personal-config" \
+TEST_REPO="$TEST_ROOT/repo" \
+  bash --noprofile --norc -c '
+    set -euo pipefail
+    source "$DOTFILES_SHELL_DIR/common.sh"
+    cd -- "$TEST_REPO"
+
+    if glot >/dev/null 2>&1; then
+      exit 1
+    fi
+
+    git tag v1.0.0
+    git commit -q --allow-empty -m "second commit"
+    git commit -q --allow-empty -m "third commit"
+
+    log_all="$(glot)"
+    [[ "$log_all" == *"second commit"* && "$log_all" == *"third commit"* ]] || exit 1
+    [[ "$log_all" != *"first commit"* ]] || exit 1
+
+    log_latest="$(glot -n 1)"
+    [[ "$log_latest" == *"third commit"* ]] || exit 1
+    [[ "$log_latest" != *"second commit"* && "$log_latest" != *"first commit"* ]] || exit 1
+  ' || fail 'glot did not log commits since the latest tag'
 
 compact_output="$($GUIDE_COMMAND --plain)"
 [[ "$compact_output" == *'Git alias guide'* ]] || fail 'compact guide has no heading'
